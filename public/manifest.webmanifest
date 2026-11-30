@@ -1,0 +1,17 @@
+{
+  "name": "COOKED Lama",
+  "short_name": "COOKED Lama",
+  "description": "Watch movies, earn rewards, and open titles directly in the COOKED Lama Android app.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F9FC",
+  "theme_color": "#2878F0",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%232878F0'/%3E%3Cpath d='M66 42l12 30h36l12-30 12 36v42c0 24-18 42-42 42s-42-18-42-42V78l12-36z' fill='%23FFFFFF' stroke='%230B1220' stroke-width='8'/%3E%3Ccircle cx='81' cy='102' r='7' fill='%230B1220'/%3E%3Ccircle cx='111' cy='102' r='7' fill='%230B1220'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

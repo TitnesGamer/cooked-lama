@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /open
+Sitemap: https://cooked-lama.web.app/sitemap.xml

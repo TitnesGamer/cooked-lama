@@ -1,0 +1,155 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Shared Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'titnesgamer@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Entity Validators
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'favorites', 'reduceAnimations', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'favorites', 'reduceAnimations', 'updatedAt'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 80
+        && data.favorites is list
+        && data.favorites.size() <= 100
+        && (data.favorites.size() == 0 || (data.favorites[0] is string && data.favorites[0].size() <= 80))
+        && data.reduceAnimations is bool
+        && data.updatedAt == request.time;
+    }
+
+    function isValidWatchHistoryItem(data, userId) {
+      return data.keys().hasAll(['uid', 'title', 'count', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'title', 'count', 'updatedAt'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 80
+        && data.count is number
+        && data.count >= 1
+        && data.count <= 100000
+        && data.updatedAt == request.time;
+    }
+
+    function isValidSupportTicket(data) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'name', 'email', 'message', 'status', 'createdAt'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 80
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 120
+        && data.message is string
+        && data.message.size() >= 8
+        && data.message.size() <= 600
+        && data.status is string
+        && (data.status == 'open' || data.status == 'resolved')
+        && data.createdAt is timestamp;
+    }
+
+    // /admins/{adminId} (read-only self-check, no client writes)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isSignedIn() && request.auth.uid == adminId;
+      allow list, write: if false;
+    }
+
+    // /users/{userId}
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId);
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'favorites', 'reduceAnimations', 'updatedAt']);
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      // /users/{userId}/watchHistory/{entryId} (Master Gate checks parent /users/{userId})
+      match /watchHistory/{entryId} {
+        allow get: if isValidId(userId) && isValidId(entryId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && isOwner(userId) && existing().uid == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(entryId)
+          && isValidWatchHistoryItem(incoming(), userId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(entryId)
+          && isValidWatchHistoryItem(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().title == existing().title
+          && incoming().diff(existing()).affectedKeys().hasOnly(['count', 'updatedAt'])
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow delete: if isValidId(userId) && isValidId(entryId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // /supportTickets/{ticketId}
+    match /supportTickets/{ticketId} {
+      allow get: if isValidId(ticketId) && isSignedIn() && (existing().uid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().uid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn()
+        && isValidId(ticketId)
+        && isValidSupportTicket(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().status == 'open'
+        && incoming().createdAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(ticketId)
+        && isValidSupportTicket(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && existing().status != 'resolved'
+        && (
+          isAdmin() ||
+          (existing().uid == request.auth.uid
+            && incoming().status == existing().status
+            && incoming().diff(existing()).affectedKeys().hasOnly(['message']))
+        );
+      allow delete: if isValidId(ticketId) && (isAdmin() || (isSignedIn() && existing().uid == request.auth.uid));
+    }
+  }
+}

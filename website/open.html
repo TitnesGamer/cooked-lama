@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+    />
+    <title>Opening COOKED Lama…</title>
+    <meta name="description" content="Launching your selected movie inside the COOKED Lama Android app." />
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      :root {
+        --bg: #f7f9fc;
+        --ink: #0b1220;
+        --primary: #2878f0;
+        --yellow: #ffc94a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 440px;
+        background: #ffffff;
+        border: 2px solid var(--ink);
+        border-radius: 24px;
+        box-shadow: 6px 6px 0 var(--ink);
+        padding: 32px 24px;
+        text-align: center;
+      }
+      .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 2px solid var(--ink);
+        background: var(--yellow);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 26px;
+        line-height: 1.15;
+        font-weight: 800;
+      }
+      .movie-name {
+        margin: 0 0 16px;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--primary);
+        word-break: break-word;
+      }
+      .sub {
+        margin: 0 0 24px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #475569;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 12px 20px;
+        border-radius: 999px;
+        border: 2px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      .btn:active {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 var(--ink);
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #ffffff;
+      }
+      .btn-secondary {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+      .btn-ghost {
+        background: #ffffff;
+        color: var(--ink);
+      }
+      .status-note {
+        margin-top: 16px;
+        font-size: 12px;
+        color: #64748b;
+      }
+      .mascot {
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 12px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <svg class="mascot" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" fill="#EAF2FF" stroke="#0B1220" stroke-width="3" />
+        <path
+          d="M40 24L47 44H73L80 24L87 46V78C87 91 75 100 60 100C45 100 33 91 33 78V46L40 24Z"
+          fill="#FFFFFF"
+          stroke="#0B1220"
+          stroke-width="3.5"
+          stroke-linejoin="round"
+        />
+        <circle cx="49" cy="62" r="4" fill="#0B1220" />
+        <circle cx="71" cy="62" r="4" fill="#0B1220" />
+        <ellipse cx="60" cy="73" rx="11" ry="8" fill="#FFC94A" stroke="#0B1220" stroke-width="2.5" />
+        <path d="M56 73C58 76 62 76 64 73" stroke="#0B1220" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
+      <div class="badge">Android Deep Link</div>
+      <h1>Opening COOKED Lama…</h1>
+      <p class="movie-name" id="movieLabel"></p>
+      <p class="sub" id="statusSub">
+        Launching the COOKED Lama Android app. If nothing happens in a moment, use the buttons below.
+      </p>
+      <div class="actions">
+        <a id="openAppBtn" class="btn btn-primary" href="#open">Open in COOKED Lama</a>
+        <a id="downloadBtn" class="btn btn-secondary" href="#download" rel="noopener noreferrer">
+          Download APK
+        </a>
+        <a class="btn btn-ghost" href="/">Back to Movie Catalog</a>
+      </div>
+      <p class="status-note" id="configNotice"></p>
+    </main>
+    <script src="./open.js" defer></script>
+  </body>
+</html>

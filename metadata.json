@@ -1,0 +1,8 @@
+{
+  "name": "Remix COOKED Lama",
+  "description": "Watch movies, earn rewards, and launch titles straight inside the COOKED Lama Android app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

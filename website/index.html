@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+    />
+    <title>COOKED Lama – Watch Movies, Earn Rewards on Android</title>
+    <meta
+      name="description"
+      content="Browse trending movies, tap any title to open it directly inside the COOKED Lama Android app, and earn rewards while you watch."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="COOKED Lama" />
+    <meta property="og:title" content="COOKED Lama – Watch Movies, Earn Rewards on Android" />
+    <meta
+      property="og:description"
+      content="Tap any movie to launch it instantly inside COOKED Lama on Android. Safe, verified APK with built-in rewards and zero server tracking."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="COOKED Lama – Watch Movies, Earn Rewards on Android" />
+    <meta
+      name="twitter:description"
+      content="Tap any movie to launch it instantly inside COOKED Lama on Android."
+    />
+    <meta name="theme-color" content="#2878F0" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232878F0'/%3E%3Cpath d='M22 14l4 10h12l4-10 4 12v14c0 8-6 14-14 14s-14-6-14-14V26l4-12z' fill='%23FFFFFF' stroke='%230B1220' stroke-width='3'/%3E%3Ccircle cx='27' cy='34' r='2.5' fill='%230B1220'/%3E%3Ccircle cx='37' cy='34' r='2.5' fill='%230B1220'/%3E%3Cpath d='M29 41c2 2 4 2 6 0' stroke='%230B1220' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "COOKED Lama",
+        "operatingSystem": "Android",
+        "applicationCategory": "EntertainmentApplication",
+        "description": "Browse movies, earn rewards, and open any film directly inside the COOKED Lama Android app.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="grain-layer" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+    <!-- Splash Loader -->
+    <div class="page-loader" id="pageLoader" aria-label="Loading COOKED Lama">
+      <div class="loader-card sticker-card">
+        <svg viewBox="0 0 120 120" class="loader-mascot" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="#EAF2FF" stroke="#0B1220" stroke-width="3.5" />
+          <path
+            d="M42 26L48 45H72L78 26L84 48V78C84 90 73 98 60 98C47 98 36 90 36 78V48L42 26Z"
+            fill="#FFFFFF"
+            stroke="#0B1220"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+          <circle cx="50" cy="62" r="4" fill="#0B1220" />
+          <circle cx="70" cy="62" r="4" fill="#0B1220" />
+          <ellipse cx="60" cy="73" rx="10" ry="7" fill="#FFC94A" stroke="#0B1220" stroke-width="2.5" />
+        </svg>
+        <p class="font-display loader-title">COOKED Lama</p>
+        <p class="loader-sub">Warming up the projector…</p>
+        <div class="loader-bar-track">
+          <div class="loader-bar-fill" id="loaderBarFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Floating Glass Pill Navbar -->
+    <header class="site-header">
+      <div class="nav-pill" id="navPill">
+        <a href="#home" class="brand-link">
+          <span class="brand-avatar" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="24" height="24">
+              <path
+                d="M12 8L15 16H25L28 8L31 17V27C31 32 26 35 20 35C14 35 9 32 9 27V17L12 8Z"
+                fill="#FFFFFF"
+                stroke="#0B1220"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+              <circle cx="16" cy="22" r="2" fill="#0B1220" />
+              <circle cx="24" cy="22" r="2" fill="#0B1220" />
+            </svg>
+          </span>
+          <span class="font-display brand-name">COOKED Lama</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#home" class="nav-link is-active" data-nav="home">Home</a>
+          <a href="#movies" class="nav-link" data-nav="movies">Movies</a>
+          <a href="#features" class="nav-link" data-nav="features">Features</a>
+          <a href="#security" class="nav-link" data-nav="security">Security</a>
+          <a href="#faq" class="nav-link" data-nav="faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-pill-btn hide-xs"
+            id="navMySpaceBtn"
+            aria-label="Open My Space saved data"
+            title="My Space"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M20 21a8 8 0 0 0-16 0"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="sticker-btn btn-primary btn-sm hide-xs" data-download-trigger="navbar">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download APK
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <span class="menu-icon" id="mobileMenuIcon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div class="mobile-drawer sticker-card" id="mobileDrawer" hidden>
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="#home" class="mobile-nav-link">Home</a>
+          <a href="#movies" class="mobile-nav-link">Movies</a>
+          <a href="#features" class="mobile-nav-link">Features</a>
+          <a href="#security" class="mobile-nav-link">Security</a>
+          <a href="#faq" class="mobile-nav-link">FAQ</a>
+        </nav>
+        <div class="mobile-drawer-actions">
+          <button type="button" class="sticker-btn btn-white btn-sm flex-1" id="mobileMySpaceBtn">
+            My Space
+          </button>
+          <button type="button" class="sticker-btn btn-primary btn-sm flex-1" data-download-trigger="mobile-menu">
+            Download APK
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Hero Section -->
+      <section id="home" class="hero-section">
+        <div class="hero-blob hero-blob-blue" aria-hidden="true"></div>
+        <div class="hero-blob hero-blob-yellow" aria-hidden="true"></div>
+
+        <!-- Parallax Floating Cinema Shapes -->
+        <div class="parallax-shape shape-star" data-parallax="0.16" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" width="42" height="42">
+            <path d="M24 4L29.6 16.5L43 18.2L33 27.6L35.7 41L24 34.3L12.3 41L15 27.6L5 18.2L18.4 16.5L24 4Z" fill="#FFC94A" stroke="#0B1220" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="parallax-shape shape-clapper" data-parallax="-0.12" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" width="44" height="44">
+            <rect x="6" y="16" width="36" height="26" rx="4" fill="#2878F0" stroke="#0B1220" stroke-width="3" />
+            <path d="M6 16L40 8L42 15L8 23L6 16Z" fill="#FFC94A" stroke="#0B1220" stroke-width="3" stroke-linejoin="round" />
+            <path d="M16 14L20 20M28 11L32 17" stroke="#0B1220" stroke-width="3" />
+          </svg>
+        </div>
+        <div class="parallax-shape shape-reel" data-parallax="0.14" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" width="44" height="44">
+            <circle cx="24" cy="24" r="19" fill="#7B6CF6" stroke="#0B1220" stroke-width="3" />
+            <circle cx="24" cy="24" r="5" fill="#FFFFFF" stroke="#0B1220" stroke-width="2.5" />
+            <circle cx="24" cy="12" r="3.5" fill="#FFC94A" stroke="#0B1220" stroke-width="2" />
+            <circle cx="24" cy="36" r="3.5" fill="#FFC94A" stroke="#0B1220" stroke-width="2" />
+            <circle cx="12" cy="24" r="3.5" fill="#FFC94A" stroke="#0B1220" stroke-width="2" />
+            <circle cx="36" cy="24" r="3.5" fill="#FFC94A" stroke="#0B1220" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="parallax-shape shape-sparkle" data-parallax="-0.1" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" width="36" height="36">
+            <path d="M24 4C25.5 16 32 22.5 44 24C32 25.5 25.5 32 24 44C22.5 32 16 25.5 4 24C16 22.5 22.5 16 24 4Z" fill="#3DD9B0" stroke="#0B1220" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="font-label hero-kicker" id="heroVisitKicker">
+              Made for Android · Tap Any Movie to Open
+            </p>
+            <h1 class="font-display type-hero hero-title">
+              Watch. Earn.
+              <span class="hero-title-accent">
+                <span class="highlight-underline" id="heroSwapWord">Get Cooked.</span>
+              </span>
+            </h1>
+            <p class="hero-subtitle">
+              Browse fresh blockbusters, weekend drops, and hidden gems. Tap any movie card and COOKED Lama opens straight to that exact film on your Android phone.
+            </p>
+
+            <div class="hero-cta-row">
+              <button type="button" class="sticker-btn btn-primary btn-lg magnetic-btn" data-download-trigger="hero">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download APK
+              </button>
+              <a href="#movies" class="sticker-btn btn-yellow btn-lg">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                Watch Movies
+              </a>
+            </div>
+
+            <div class="hero-proof">
+              <span>★ <strong class="tabular-nums">4.9/5</strong> App Rating</span>
+              <span aria-hidden="true">·</span>
+              <span>SHA-256 Verified APK</span>
+              <span aria-hidden="true">·</span>
+              <span>Local-Only Browser Privacy</span>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" data-parallax="-0.08">
+            <!-- Waving Llama Mascot -->
+            <div class="hero-llama float-anim">
+              <svg viewBox="0 0 220 220" fill="none" role="img" aria-label="COOKED Lama waving mascot">
+                <ellipse cx="110" cy="202" rx="58" ry="10" fill="#0B1220" fill-opacity="0.14" />
+                <path d="M72 34L84 68H100L92 26C90 20 82 18 76 22C72 25 70 29 72 34Z" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+                <path d="M80 35L87 60H94L89 32L80 35Z" fill="#FF7A59" />
+                <path d="M148 34L136 68H120L128 26C130 20 138 18 144 22C148 25 150 29 148 34Z" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+                <path d="M140 35L133 60H126L131 32L140 35Z" fill="#FF7A59" />
+                <path d="M84 60C88 46 102 42 110 48C118 42 132 46 136 60" fill="#FFC94A" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M62 122C62 96 74 58 110 58C146 58 158 96 158 122V178C158 189 149 196 136 196H84C71 196 62 189 62 178V122Z" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+                <path d="M64 132C82 142 138 142 156 132V178C156 188 148 194 136 194H84C72 194 64 188 64 178V132Z" fill="#2878F0" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+                <path d="M110 150L114 160L124 161L116 168L118 178L110 173L102 178L104 168L96 161L106 160L110 150Z" fill="#FFC94A" stroke="#0B1220" stroke-width="2.8" stroke-linejoin="round" />
+                <circle cx="92" cy="88" r="5.5" fill="#0B1220" />
+                <circle cx="90" cy="86" r="1.8" fill="#FFFFFF" />
+                <circle cx="128" cy="88" r="5.5" fill="#0B1220" />
+                <circle cx="126" cy="86" r="1.8" fill="#FFFFFF" />
+                <ellipse cx="80" cy="98" rx="6" ry="3.5" fill="#FF7A59" fill-opacity="0.6" />
+                <ellipse cx="140" cy="98" rx="6" ry="3.5" fill="#FF7A59" fill-opacity="0.6" />
+                <ellipse cx="110" cy="104" rx="18" ry="13" fill="#FFF5D6" stroke="#0B1220" stroke-width="3.5" />
+                <path d="M106 99L110 103L114 99" stroke="#0B1220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M101 107C106 112 114 112 119 107" stroke="#0B1220" stroke-width="3" stroke-linecap="round" />
+                <path d="M64 142C44 134 34 116 40 102C44 93 56 96 60 106L68 126" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M26 94C22 100 22 108 26 114" stroke="#FFC94A" stroke-width="4" stroke-linecap="round" />
+                <path d="M19 88C13 98 13 110 19 120" stroke="#2878F0" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M156 144C172 150 176 168 164 174C156 178 150 170 152 160" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- Interactive Phone Mockup -->
+            <div class="phone-mockup">
+              <div class="phone-screen">
+                <div class="phone-header">
+                  <div class="phone-notch"></div>
+                  <p class="font-label phone-kicker">Now Playing</p>
+                  <p class="font-display phone-app-name">COOKED Lama</p>
+                </div>
+                <div class="phone-list" id="heroPhoneList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Diagonal Caution-Tape Marquee Banner -->
+      <div class="tape-banner-wrap" aria-label="Highlights ticker">
+        <div class="tape-banner">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span>NEW MOVIES EVERY DAY</span><span aria-hidden="true">•</span>
+              <span>DOWNLOAD THE APP</span><span aria-hidden="true">•</span>
+              <span>WATCH ANYTIME</span><span aria-hidden="true">•</span>
+              <span>EARN REWARDS</span><span aria-hidden="true">•</span>
+              <span>MADE FOR ANDROID</span><span aria-hidden="true">•</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span>NEW MOVIES EVERY DAY</span><span>•</span>
+              <span>DOWNLOAD THE APP</span><span>•</span>
+              <span>WATCH ANYTIME</span><span>•</span>
+              <span>EARN REWARDS</span><span>•</span>
+              <span>MADE FOR ANDROID</span><span>•</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Trust Strip in a Rounded Pill -->
+      <div class="container trust-wrap">
+        <div class="trust-pill sticker-card">
+          <span>Secure APK</span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Fast &amp; Light</span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Updated Often</span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Made for Android</span>
+        </div>
+      </div>
+
+      <!-- 5. Explore by Genre -->
+      <section class="container section-pad">
+        <div class="section-head centered">
+          <p class="font-label section-kicker">Explore by Genre</p>
+          <h2 class="font-display type-section section-title">
+            Pick a mood, <span class="highlight-underline text-primary">jump straight in</span>
+          </h2>
+          <p class="section-sub">
+            Click any genre card below to filter the catalog and launch directly inside COOKED Lama.
+          </p>
+        </div>
+
+        <div class="genre-cards-grid" id="exploreGenreGrid"></div>
+      </section>
+
+      <!-- 6. Movies Section -->
+      <section id="movies" class="container section-pad">
+        <div class="movies-top-row">
+          <div class="section-head">
+            <p class="font-label section-kicker">Movie Catalog</p>
+            <h2 class="font-display type-section section-title">
+              Tap any film, <span class="highlight-underline text-primary">stream in seconds</span>
+            </h2>
+            <p class="section-sub">
+              Every card passes the exact movie name straight to COOKED Lama on Android.
+            </p>
+          </div>
+          <!-- Popcorn Llama -->
+          <svg viewBox="0 0 220 220" fill="none" class="popcorn-llama" role="img" aria-label="COOKED Lama holding popcorn">
+            <ellipse cx="110" cy="202" rx="58" ry="10" fill="#0B1220" fill-opacity="0.14" />
+            <path d="M72 34L84 68H100L92 26C90 20 82 18 76 22C72 25 70 29 72 34Z" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+            <path d="M80 35L87 60H94L89 32L80 35Z" fill="#FF7A59" />
+            <path d="M148 34L136 68H120L128 26C130 20 138 18 144 22C148 25 150 29 148 34Z" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+            <path d="M140 35L133 60H126L131 32L140 35Z" fill="#FF7A59" />
+            <path d="M84 60C88 46 102 42 110 48C118 42 132 46 136 60" fill="#FFC94A" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M62 122C62 96 74 58 110 58C146 58 158 96 158 122V178C158 189 149 196 136 196H84C71 196 62 189 62 178V122Z" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+            <path d="M64 132C82 142 138 142 156 132V178C156 188 148 194 136 194H84C72 194 64 188 64 178V132Z" fill="#2878F0" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+            <circle cx="92" cy="88" r="5.5" fill="#0B1220" />
+            <circle cx="90" cy="86" r="1.8" fill="#FFFFFF" />
+            <circle cx="128" cy="88" r="5.5" fill="#0B1220" />
+            <circle cx="126" cy="86" r="1.8" fill="#FFFFFF" />
+            <ellipse cx="110" cy="104" rx="18" ry="13" fill="#FFF5D6" stroke="#0B1220" stroke-width="3.5" />
+            <path d="M101 107C106 112 114 112 119 107" stroke="#0B1220" stroke-width="3" stroke-linecap="round" />
+            <path d="M64 146C50 152 54 170 74 170" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M156 146C170 152 166 170 146 170" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="96" cy="144" r="9" fill="#FFC94A" stroke="#0B1220" stroke-width="3" />
+            <circle cx="110" cy="140" r="10" fill="#FFFDF5" stroke="#0B1220" stroke-width="3" />
+            <circle cx="124" cy="145" r="8.5" fill="#FFC94A" stroke="#0B1220" stroke-width="3" />
+            <path d="M84 150H136L128 198H92L84 150Z" fill="#FF7A59" stroke="#0B1220" stroke-width="4" stroke-linejoin="round" />
+            <path d="M98 150L101 198M122 150L119 198" stroke="#FFFFFF" stroke-width="6" />
+            <path d="M84 150H136L128 198H92L84 150Z" stroke="#0B1220" stroke-width="4" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Continue Watching Strip (populated from local history) -->
+        <div class="continue-box sticker-card" id="continueBox" hidden>
+          <div class="continue-head">
+            <span class="font-label text-primary">Continue Where You Left Off</span>
+            <span class="muted-xs">Saved locally</span>
+          </div>
+          <div class="continue-chips" id="continueChips"></div>
+        </div>
+
+        <!-- Trending Carousel -->
+        <div class="trending-block">
+          <div class="trending-head">
+            <h3 class="font-display trending-title">Trending Right Now</h3>
+            <div class="carousel-arrows">
+              <button type="button" class="arrow-btn" id="trendPrevBtn" aria-label="Scroll trending left">‹</button>
+              <button type="button" class="arrow-btn" id="trendNextBtn" aria-label="Scroll trending right">›</button>
+            </div>
+          </div>
+          <div class="trending-track" id="trendingTrack"></div>
+        </div>
+
+        <!-- Search + Sort + Genre Chips -->
+        <div class="catalog-controls">
+          <div class="search-sort-row">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="movieSearchInput"
+                class="search-input"
+                maxlength="60"
+                placeholder="Search movies by title or genre (press /)…"
+                aria-label="Search movies"
+                autocomplete="off"
+              />
+              <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="Clear search" hidden>✕</button>
+              <div class="search-suggestions sticker-card" id="searchSuggestions" hidden></div>
+            </div>
+
+            <select id="movieSortSelect" class="sort-select" aria-label="Sort movies">
+              <option value="rating">Sort: Top Rated</option>
+              <option value="year">Sort: Newest</option>
+              <option value="az">Sort: A to Z</option>
+            </select>
+          </div>
+
+          <div class="filter-chips" id="genreFilterChips" role="tablist" aria-label="Filter movies by genre"></div>
+        </div>
+
+        <!-- Movies Grid -->
+        <div class="movies-grid" id="moviesGrid"></div>
+        <div class="empty-movies sticker-card" id="emptyMoviesBox" hidden>
+          <p class="font-display empty-title">No matching movies found</p>
+          <p class="empty-sub">Try clearing your search or switching back to All genres.</p>
+          <button type="button" class="sticker-btn btn-yellow btn-sm" id="resetFiltersBtn">Show All Movies</button>
+        </div>
+      </section>
+
+      <!-- 7. Featured Movie of the Day -->
+      <section class="container section-pad-sm">
+        <div class="featured-banner sticker-card reveal" id="featuredBanner"></div>
+      </section>
+
+      <!-- 8. This Week's Drops -->
+      <section class="container section-pad">
+        <div class="section-head centered">
+          <p class="font-label section-kicker">Weekly Schedule</p>
+          <h2 class="font-display type-section section-title">
+            This Week's <span class="highlight-underline text-primary">Drops</span>
+          </h2>
+          <p class="section-sub">
+            Fresh titles line up Friday through Sunday. Tap any upcoming movie to check it inside the app.
+          </p>
+        </div>
+        <div class="drops-grid" id="weeklyDropsGrid"></div>
+      </section>
+
+      <!-- 9. Features Bento Grid -->
+      <section id="features" class="container section-pad">
+        <div class="section-head centered">
+          <p class="font-label section-kicker">Built Inside the App</p>
+          <h2 class="font-display type-section section-title">
+            More than movies— <span class="highlight-underline text-primary">built to reward</span>
+          </h2>
+          <p class="section-sub">
+            Everything in COOKED Lama is arranged for fast Android navigation, clear earnings, and clean security.
+          </p>
+        </div>
+        <div class="bento-grid" id="featuresBentoGrid"></div>
+      </section>
+
+      <!-- 10. Lama Security Center -->
+      <section id="security" class="container section-pad">
+        <div class="security-panel sticker-card">
+          <div class="security-shield-col">
+            <div class="shield-box pulse-soft">
+              <svg viewBox="0 0 64 64" width="76" height="76" fill="none" aria-hidden="true">
+                <path d="M32 6L54 14V31C54 45 44 55 32 59C20 55 10 45 10 31V14L32 6Z" fill="#2878F0" fill-opacity="0.18" stroke="#2878F0" stroke-width="3.5" stroke-linejoin="round" />
+                <path d="M23 32L29 38L42 25" stroke="#0B1220" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="font-label shield-badge">Verified Safe</span>
+            </div>
+            <h2 class="font-display security-title">Lama Security Center</h2>
+            <p class="security-sub">
+              Every installer carries a verifiable SHA-256 fingerprint, and this website keeps all your activity strictly inside your browser.
+            </p>
+          </div>
+          <div class="security-points-grid" id="securityPointsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 11. Loved by Users + Count-Up Stats -->
+      <section class="container section-pad">
+        <div class="section-head centered">
+          <p class="font-label section-kicker">Community Proof</p>
+          <h2 class="font-display type-section section-title">
+            Loved by Android <span class="highlight-underline text-primary">movie fans</span>
+          </h2>
+          <p class="section-sub">
+            Fast opens, zero server tracking, and verified builds trusted across everyday phones.
+          </p>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+      </section>
+
+      <!-- 12. Dark Ink Download Section -->
+      <div class="wavy-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0,36 C240,76 480,-4 720,36 C960,76 1200,-4 1440,36 L1440,72 L0,72 Z" fill="#0B1220" /></svg>
+      </div>
+      <section id="download" class="download-section">
+        <div class="container download-grid">
+          <div class="download-left">
+            <p class="font-label download-meta" id="downloadApkMeta"></p>
+            <h2 class="font-display type-display-xl download-heading">
+              <span class="sticker-word word-blue">Download</span>
+              <span class="sticker-word word-yellow">Now</span>
+            </h2>
+            <p class="download-desc">
+              Install COOKED Lama on your Android phone to watch, earn rewards, and open any movie link from this page in one tap.
+            </p>
+            <div class="download-cta-wrap">
+              <button type="button" class="sticker-btn btn-yellow btn-lg magnetic-btn download-main-btn" data-download-trigger="download-section">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download APK
+              </button>
+            </div>
+
+            <div class="integrity-box">
+              <div class="integrity-head">
+                <span class="font-label integrity-kicker">APK Integrity Check (SHA-256)</span>
+                <button type="button" class="copy-sha-btn" id="copyShaBtn">Copy Checksum</button>
+              </div>
+              <code class="sha-code tabular-nums" id="apkShaCode"></code>
+              <p class="integrity-tip">
+                <strong>Verify before install:</strong> Compare your downloaded file’s SHA-256 hash with the checksum above. Android Play Protect may ask you to confirm sideloaded APKs—only proceed when the hash matches.
+              </p>
+            </div>
+          </div>
+
+          <div class="download-right">
+            <!-- Phone-holding Llama -->
+            <svg viewBox="0 0 220 220" fill="none" class="phone-llama" role="img" aria-label="COOKED Lama holding Android phone">
+              <ellipse cx="110" cy="202" rx="58" ry="10" fill="#000000" fill-opacity="0.35" />
+              <path d="M72 34L84 68H100L92 26C90 20 82 18 76 22C72 25 70 29 72 34Z" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M80 35L87 60H94L89 32L80 35Z" fill="#FF7A59" />
+              <path d="M148 34L136 68H120L128 26C130 20 138 18 144 22C148 25 150 29 148 34Z" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M140 35L133 60H126L131 32L140 35Z" fill="#FF7A59" />
+              <path d="M84 60C88 46 102 42 110 48C118 42 132 46 136 60" fill="#FFC94A" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M62 122C62 96 74 58 110 58C146 58 158 96 158 122V178C158 189 149 196 136 196H84C71 196 62 189 62 178V122Z" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M64 132C82 142 138 142 156 132V178C156 188 148 194 136 194H84C72 194 64 188 64 178V132Z" fill="#2878F0" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round" />
+              <circle cx="92" cy="88" r="5.5" fill="#0B1220" />
+              <circle cx="90" cy="86" r="1.8" fill="#FFFFFF" />
+              <circle cx="128" cy="88" r="5.5" fill="#0B1220" />
+              <circle cx="126" cy="86" r="1.8" fill="#FFFFFF" />
+              <ellipse cx="110" cy="104" rx="18" ry="13" fill="#FFF5D6" stroke="#0B1220" stroke-width="3.5" />
+              <path d="M101 107C106 112 114 112 119 107" stroke="#0B1220" stroke-width="3" stroke-linecap="round" />
+              <path d="M64 146C48 154 54 174 74 170" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M156 142C176 138 182 152 174 166" fill="#FFFFFF" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round" />
+              <rect x="148" y="108" width="44" height="72" rx="10" fill="#0B1220" stroke="#FFFFFF" stroke-width="3.5" />
+              <rect x="154" y="116" width="32" height="50" rx="5" fill="#3DD9B0" />
+              <polygon points="166,133 178,141 166,149" fill="#0B1220" />
+              <rect x="164" y="170" width="12" height="3" rx="1.5" fill="#FFC94A" />
+            </svg>
+            <div class="install-steps" id="installStepsList"></div>
+          </div>
+        </div>
+      </section>
+      <div class="wavy-divider flip" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0,36 C240,76 480,-4 720,36 C960,76 1200,-4 1440,36 L1440,72 L0,72 Z" fill="#0B1220" /></svg>
+      </div>
+
+      <!-- 13. FAQ Accordion & Validated Contact Support -->
+      <section id="faq" class="container section-pad">
+        <div class="faq-contact-grid">
+          <div class="faq-col">
+            <div class="section-head">
+              <p class="font-label section-kicker">Questions &amp; Answers</p>
+              <h2 class="font-display type-section section-title">
+                Frequently asked <span class="highlight-underline text-primary">questions</span>
+              </h2>
+              <p class="section-sub">
+                Everything about installing the APK, verifying safety, and launching movies.
+              </p>
+            </div>
+            <div class="faq-list" id="faqAccordion"></div>
+          </div>
+
+          <div id="contact" class="contact-card sticker-card">
+            <p class="font-label section-kicker">Need Help?</p>
+            <h3 class="font-display contact-title">Message Support</h3>
+            <p class="contact-email-note">
+              Or email <a id="supportEmailLink" href="mailto:support@yourmail.com">support@yourmail.com</a>
+            </p>
+
+            <form id="contactForm" class="contact-form" novalidate>
+              <!-- Hidden honeypot field -->
+              <div class="honeypot-field" aria-hidden="true">
+                <label for="contactWebsite">Website</label>
+                <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-field">
+                <label for="contactName">Name</label>
+                <input type="text" id="contactName" maxlength="80" required placeholder="Your name" />
+              </div>
+
+              <div class="form-field">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" maxlength="120" required placeholder="you@example.com" />
+              </div>
+
+              <div class="form-field">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" rows="3" maxlength="600" required placeholder="Tell us your phone model or question…"></textarea>
+              </div>
+
+              <p class="form-error" id="contactError" role="alert" hidden></p>
+              <p class="form-success" id="contactSuccess" role="status" hidden></p>
+
+              <button type="submit" class="sticker-btn btn-primary w-full">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 14. Wavy Footer -->
+    <div class="wavy-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0,36 C240,76 480,-4 720,36 C960,76 1200,-4 1440,36 L1440,72 L0,72 Z" fill="#FFFFFF" /></svg>
+    </div>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="font-display footer-brand">COOKED Lama</p>
+            <p class="footer-about">
+              Fast Android movie launcher with local-only browser storage and SHA-256 verified APK builds.
+            </p>
+          </div>
+
+          <div>
+            <p class="font-label footer-col-title">Quick Links</p>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#movies">Movies</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#security">Security</a></li>
+              <li><a href="#download">Download APK</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="font-label footer-col-title">Legal &amp; Controls</p>
+            <ul class="footer-links">
+              <li><button type="button" class="text-link" data-legal="privacy">Privacy Policy</button></li>
+              <li><button type="button" class="text-link" data-legal="terms">Terms of Use</button></li>
+              <li><button type="button" class="text-link" data-legal="disclaimer">Disclaimer</button></li>
+              <li><button type="button" class="text-link" id="footerMySpaceBtn">My Space &amp; Local Data</button></li>
+              <li><button type="button" class="text-link" id="footerReduceMotionBtn">Reduce Animations</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="font-label footer-col-title">Community</p>
+            <div class="social-pills" id="footerSocials"></div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 COOKED Lama. All rights reserved.</p>
+          <p id="footerPackageLabel">Static HTML/CSS/JS · Built for Android</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Android-Only QR Dialog -->
+    <div class="modal-backdrop" id="androidDialog" role="dialog" aria-modal="true" aria-labelledby="androidDialogTitle" hidden>
+      <div class="modal-card sticker-card">
+        <button type="button" class="modal-close-btn" id="closeAndroidDialog" aria-label="Close dialog">✕</button>
+        <p class="font-label text-primary">Android App Required</p>
+        <h3 class="font-display modal-title" id="androidDialogTitle">COOKED Lama is Android only</h3>
+        <p class="modal-desc" id="androidDialogDesc"></p>
+        <div class="qr-box">
+          <div class="qr-frame" id="qrCodeMount"></div>
+          <p class="qr-url" id="qrLinkText"></p>
+        </div>
+        <div class="modal-actions">
+          <a id="dialogApkBtn" href="#download" rel="noopener noreferrer" class="sticker-btn btn-primary flex-1">Download APK</a>
+          <button type="button" id="dialogCopyLinkBtn" class="sticker-btn btn-yellow">Copy Link</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal Modal -->
+    <div class="modal-backdrop" id="legalDialog" role="dialog" aria-modal="true" aria-labelledby="legalDialogTitle" hidden>
+      <div class="modal-card sticker-card">
+        <button type="button" class="modal-close-btn" id="closeLegalDialog" aria-label="Close dialog">✕</button>
+        <h3 class="font-display modal-title" id="legalDialogTitle"></h3>
+        <div class="legal-body" id="legalDialogBody"></div>
+        <div class="modal-footer-end">
+          <button type="button" class="sticker-btn btn-primary btn-sm" id="confirmLegalDialog">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Space Drawer -->
+    <div class="drawer-backdrop" id="mySpaceDrawer" role="dialog" aria-modal="true" aria-label="My Space local data drawer" hidden>
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <p class="font-label text-primary">On-Device Storage</p>
+            <h3 class="font-display drawer-title">My Space</h3>
+          </div>
+          <button type="button" class="modal-close-btn static-close" id="closeMySpaceBtn" aria-label="Close My Space">✕</button>
+        </div>
+
+        <div class="drawer-tabs" id="drawerTabs">
+          <button type="button" class="drawer-tab is-active" data-tab="favorites">Favorites</button>
+          <button type="button" class="drawer-tab" data-tab="history">History</button>
+          <button type="button" class="drawer-tab" data-tab="searches">Searches</button>
+          <button type="button" class="drawer-tab" data-tab="messages">Messages</button>
+          <button type="button" class="drawer-tab" data-tab="settings">Data</button>
+        </div>
+
+        <div class="drawer-content" id="drawerContent"></div>
+      </div>
+    </div>
+
+    <!-- First-Visit Consent Banner -->
+    <div class="consent-banner sticker-card" id="consentBanner" role="region" aria-label="Local storage preferences" hidden>
+      <p class="font-display consent-title">Your data stays only on this device</p>
+      <p class="consent-desc">
+        Accept to save favorites, watch history, and recent searches locally in your browser. Nothing is ever sent to a server.
+      </p>
+      <div class="consent-actions">
+        <button type="button" class="sticker-btn btn-primary btn-sm" id="acceptConsentBtn">Accept Local Save</button>
+        <button type="button" class="sticker-btn btn-white btn-sm" id="essentialConsentBtn">No History</button>
+      </div>
+    </div>
+
+    <!-- Toast Banner -->
+    <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
