@@ -1,6 +1,8 @@
+import { trackEvent } from "./firebase.js";
+
 /**
  * ============================================================================
- * COOKED Lama — MASTER CONFIGURATION (Pure HTML / CSS / JS)
+ * COOKED Lama — MASTER CONFIGURATION (HTML / CSS / JS + Firebase)
  * Edit these values once before publishing to Firebase Hosting.
  * ============================================================================
  */
@@ -382,7 +384,7 @@ const FAQS = [
   {
     id: "privacy",
     question: "Does this website store my personal data on a server?",
-    answer: "No. There is no login, no server database, and no third-party analytics. Favorites, watch history, and preferences stay strictly inside your browser.",
+    answer: "No personal profile database is kept. Favorites, watch history, and preferences stay locally inside your browser, while Firebase Analytics records basic anonymous usage events.",
   },
 ];
 
@@ -390,9 +392,9 @@ const LEGAL_DOCS = {
   privacy: {
     title: "Privacy Policy",
     paragraphs: [
-      "COOKED Lama operates this companion catalog as a 100% static web page. We do not run user accounts, tracking pixels, or external analytics.",
+      "COOKED Lama operates this companion catalog as a static web app hosted on Firebase Hosting with Firebase Analytics enabled to measure general feature usage.",
       "Any favorites, search history, watch clicks, or message drafts you save are stored locally inside your own browser's localStorage under the cl_ prefix.",
-      "Clearing your browser site data—or clicking Delete All Data inside My Space—permanently removes every stored item from your device.",
+      "Clearing your browser site data—or clicking Delete All Data inside My Space—permanently removes every locally stored item from your device.",
     ],
   },
   terms: {
@@ -1009,6 +1011,10 @@ function openAndroidDialog(movieTitle) {
 function triggerApp(movieTitle) {
   const cleanTitle = sanitizeMovieQuery(movieTitle || "");
   if (cleanTitle) recordWatch(cleanTitle);
+  trackEvent("select_content", {
+    content_type: cleanTitle ? "movie" : "app_download",
+    item_id: cleanTitle || "apk",
+  });
   fireConfetti();
   showToast(cleanTitle ? `Opening "${cleanTitle}" in COOKED Lama…` : "Opening COOKED Lama…");
 
@@ -1028,6 +1034,10 @@ function toggleFavorite(title) {
   if (hasFullConsent()) {
     safeSet(STORAGE_KEYS.favorites, JSON.stringify(favorites.slice(0, 100)));
   }
+  trackEvent("favorite_toggle", {
+    item_id: title,
+    action: exists ? "remove" : "add",
+  });
   showToast(exists ? `Removed "${title}" from Favorites` : `Saved "${title}" to Favorites`);
   renderGenreChips();
   renderMoviesGrid();
@@ -2012,7 +2022,12 @@ function initMotionAndEvents() {
 
   // Global Download APK buttons
   document.querySelectorAll("[data-download-trigger]").forEach((btn) => {
-    btn.addEventListener("click", () => triggerApp(""));
+    btn.addEventListener("click", () => {
+      trackEvent("apk_download_click", {
+        source: btn.getAttribute("data-download-trigger") || "unknown",
+      });
+      triggerApp("");
+    });
   });
 
   // Trending carousel arrows
@@ -2068,6 +2083,9 @@ function initMotionAndEvents() {
     if (searchTimer) window.clearTimeout(searchTimer);
     searchTimer = window.setTimeout(() => {
       searchQuery = val;
+      if (val.trim().length >= 2) {
+        trackEvent("search", { search_term: val.trim() });
+      }
       if (hasFullConsent() && val.trim().length >= 2) {
         const next = [
           { query: val.trim(), timestamp: Date.now() },
@@ -2174,6 +2192,7 @@ function initMotionAndEvents() {
       safeSet(STORAGE_KEYS.messages, JSON.stringify(saved));
     }
 
+    trackEvent("support_message_saved");
     form.reset();
     if (okEl) {
       okEl.textContent = `Saved locally! View messages inside My Space or email ${CONFIG.EMAIL}.`;

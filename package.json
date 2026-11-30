@@ -8,9 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "lint": "node --check website/app.js && node --check website/open.js"
+    "lint": "node --check website/firebase.js && node --check website/app.js && node --check website/open.js"
   },
-  "dependencies": {},
+  "dependencies": {
+    "firebase": "^13.4.0"
+  },
   "devDependencies": {
     "vite": "8.3.0"
   }

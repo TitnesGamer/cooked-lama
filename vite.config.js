@@ -4,10 +4,10 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    root: path.resolve(__dirname, 'website'),
-    publicDir: path.resolve(__dirname, 'public'),
+    root: path.resolve(import.meta.dirname, 'website'),
+    publicDir: path.resolve(import.meta.dirname, 'public'),
     build: {
-      outDir: path.resolve(__dirname, 'dist'),
+      outDir: path.resolve(import.meta.dirname, 'dist'),
       emptyOutDir: true,
     },
     plugins: [
@@ -15,8 +15,8 @@ export default defineConfig(() => {
         name: 'rewrite-open-route-dev',
         configureServer(server) {
           server.middlewares.use((req, _res, next) => {
-            if (req.url && /^\/open(\?|$)/.test(req.url)) {
-              req.url = req.url.replace(/^\/open/, '/open.html');
+            if (req.url && /^\/open\/?(\?|$)/.test(req.url)) {
+              req.url = req.url.replace(/^\/open\/?/, '/open.html');
             }
             next();
           });
@@ -27,10 +27,10 @@ export default defineConfig(() => {
         apply: 'build',
         closeBundle(error) {
           if (error) return;
-          const srcDir = path.resolve(__dirname, 'website');
-          const distDir = path.resolve(__dirname, 'dist');
+          const srcDir = path.resolve(import.meta.dirname, 'website');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
           if (!fs.existsSync(distDir)) return;
-          for (const file of ['app.js', 'open.html', 'open.js']) {
+          for (const file of ['open.html', 'open.js']) {
             const from = path.join(srcDir, file);
             const to = path.join(distDir, file);
             if (fs.existsSync(from)) {
